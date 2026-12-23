@@ -1,0 +1,20 @@
+{
+  "hint": {
+    "src": "./img/hungry.jpg",
+    "alt": "夜里的一碗饭"
+  },
+  "photos": [
+    {
+      "src": "./img/desk.jpg",
+      "text": "灯只留一盏的时候，桌子会变得很听话。"
+    },
+    {
+      "src": "./img/bokeh.jpg",
+      "text": "雨把远处的光揉碎，近处就安静了。"
+    },
+    {
+      "src": "./img/chair.jpg",
+      "text": "空着的椅子也是一种固定。"
+    }
+  ]
+}

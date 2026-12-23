@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-daycolor="#f7f3ea">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>整理文章 · 杉原夜季</title>
+  <meta name="theme-color" content="#f7f3ea">
+  <script>try{document.documentElement.dataset.theme=localStorage.getItem("sq-theme")==="night"?"night":"day"}catch(e){}</script>
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./assets/site.css">
+</head>
+<body>
+  <button class="theme-fab" type="button" data-theme-toggle aria-label="切换到夜间">
+    <svg class="icon-moon" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M14.5 3.2a8.2 8.2 0 1 0 6.3 13.2A7 7 0 1 1 14.5 3.2z"/></svg>
+    <svg class="icon-sun" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="currentColor"/><g stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M4.8 4.8l1.6 1.6M17.6 17.6l1.6 1.6M19.2 4.8l-1.6 1.6M6.4 17.6l-1.6 1.6"/></g></svg>
+  </button>
+  <main class="editor">
+    <p class="sub"><a href="./">主页</a> · <a href="./wen.html">菜单</a></p>
+    <h1>整理文章</h1>
+    <p class="editor-note">纯静态。这里生成文章 MD 和补齐后的菜单，下载后自行上传：MD 放到 <code>post/</code>，菜单覆盖根目录 <code>cd.json</code>。密码只是阅读时的遮挡，文件本身仍可被直接打开，不要当成真正的加密。</p>
+    <label class="field">从菜单选择
+      <select id="pick"><option value="">新建</option></select>
+    </label>
+    <p class="sub" id="count"></p>
+    <label class="field">文章 ID
+      <input id="pid" type="text" maxlength="32" autocomplete="off" placeholder="数字与字母，如 A1" spellcheck="false">
+    </label>
+    <label class="field">发布时间
+      <input id="ptime" type="date">
+    </label>
+    <label class="field">标题
+      <input id="ptitle" type="text" maxlength="80">
+    </label>
+    <label class="field">简介
+      <textarea id="psummary" style="min-height:88px"></textarea>
+    </label>
+    <div class="field">标签
+      <div class="checks">
+        <label><input type="checkbox" data-tag="机械放置">机械放置</label>
+        <label><input type="checkbox" data-tag="完全固定">完全固定</label>
+        <label><input type="checkbox" data-tag="无限寸止">无限寸止</label>
+        <label><input type="checkbox" data-tag="伪装拘束">伪装拘束</label>
+        <label><input type="checkbox" data-tag="绝顶禁止">绝顶禁止</label>
+      </div>
+    </div>
+    <label class="field">其他标签
+      <input id="extra-tags" type="text" placeholder="用顿号分隔">
+    </label>
+    <label class="field">原地址
+      <input id="porigin" type="url" placeholder="https://">
+    </label>
+    <label class="field">密码类型
+      <select id="pass-type">
+        <option value="none">无</option>
+        <option value="full">完全密码</option>
+        <option value="part">部分密码</option>
+      </select>
+    </label>
+    <label class="field">密码
+      <input id="pass" type="text" autocomplete="off" disabled placeholder="读者要输入的密码">
+    </label>
+    <p class="editor-note">部分密码会把正文里用两颗星包住的文字涂黑，例如 **声音**。页面上不再使用加粗。完全密码会在打开正文前先要密码。两种都会把原地址显示成密文。</p>
+    <label class="field">正文
+      <textarea id="pbody" placeholder="写正文。表格会自动加在文件开头。"></textarea>
+    </label>
+    <div class="row-actions">
+      <button type="button" class="btn" id="mark">标记遮挡</button>
+      <button type="button" class="btn" id="preview">预览正文</button>
+      <button type="button" class="btn" id="show-md">查看 MD</button>
+    </div>
+    <p class="form-err" id="err" hidden></p>
+    <p class="sub" id="status"></p>
+    <div id="preview-box" class="preview-box" hidden></div>
+    <pre id="md-out" class="out" hidden></pre>
+    <div class="editor-actions">
+      <button type="button" class="btn solid" id="down-md">下载 MD</button>
+      <button type="button" class="btn solid" id="down-cd">下载菜单</button>
+    </div>
+    <div id="footer-slot"></div>
+  </main>
+  <script src="./assets/site.js" defer></script>
+  <script src="./assets/edit.js" defer></script>
+</body>
+</html>
